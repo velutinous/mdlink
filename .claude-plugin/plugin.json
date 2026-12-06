@@ -1,0 +1,8 @@
+{
+  "name": "mdlink",
+  "description": "Check Markdown docs for broken links, dead #anchors, cross-file anchors, and undefined references — no network calls. Optionally audits README completeness.",
+  "version": "1.0.0",
+  "author": { "name": "velutinous", "url": "https://github.com/velutinous" },
+  "homepage": "https://github.com/velutinous/mdlink",
+  "keywords": ["markdown", "links", "linkcheck", "docs", "readme", "anchors", "ci"]
+}

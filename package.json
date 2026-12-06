@@ -1,0 +1,27 @@
+{
+  "name": "@velutinous/mdlink",
+  "version": "1.0.0",
+  "description": "Check Markdown docs for broken links, dead anchors, and gaps — no network calls.",
+  "type": "module",
+  "license": "MIT",
+  "author": "velutinous",
+  "homepage": "https://github.com/velutinous/mdlink",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/velutinous/mdlink.git"
+  },
+  "bin": {
+    "mdlink": "scripts/mdlink.mjs"
+  },
+  "exports": {
+    ".": "./lib/index.js"
+  },
+  "files": ["lib", "scripts", "skills", "commands"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["markdown", "links", "linkcheck", "docs", "readme", "anchors", "ci", "zero-dependencies"],
+  "engines": {
+    "node": ">=20"
+  }
+}

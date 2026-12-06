@@ -1,0 +1,12 @@
+{
+  "name": "mdlink",
+  "description": "Check Markdown docs for broken links and anchors.",
+  "owner": { "name": "velutinous", "url": "https://github.com/velutinous" },
+  "plugins": [
+    {
+      "name": "mdlink",
+      "source": "./",
+      "description": "Check Markdown docs for broken links, dead #anchors, cross-file anchors, and undefined references — no network calls."
+    }
+  ]
+}
