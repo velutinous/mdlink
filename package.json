@@ -1,6 +1,6 @@
 {
   "name": "@velutinous/mdlink",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check Markdown docs for broken links, dead anchors, and gaps — no network calls.",
   "type": "module",
   "license": "MIT",

@@ -1,6 +1,7 @@
 ---
 name: mdlink
 description: Use when writing, reviewing, or publishing Markdown docs (READMEs, docs/ folders, wikis) to catch broken links before they ship — missing relative files, dead #anchors, cross-file anchors that don't resolve, and undefined reference links. Can also audit README completeness.
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/mdlink.mjs" *)
 ---
 
 # mdlink
@@ -21,13 +22,13 @@ it's fast and deterministic and safe to run in CI.
 From the repo root:
 
 ```bash
-node scripts/mdlink.mjs
+node "${CLAUDE_PLUGIN_ROOT}/scripts/mdlink.mjs"
 ```
 
 That scans every `.md` under the current directory. Or pass specific paths:
 
 ```bash
-node scripts/mdlink.mjs README.md docs/
+node "${CLAUDE_PLUGIN_ROOT}/scripts/mdlink.mjs" README.md docs/
 ```
 
 Options:

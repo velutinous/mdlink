@@ -1,10 +1,11 @@
 ---
 description: Check this project's Markdown docs for broken links and anchors
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/mdlink.mjs" *)
 ---
 
 Check the project's Markdown documents for broken links.
 
-!`node "${CLAUDE_PLUGIN_ROOT}/scripts/mdlink.mjs" $ARGUMENTS`
+!`node "${CLAUDE_PLUGIN_ROOT}/scripts/mdlink.mjs" --exit-zero $ARGUMENTS`
 
 Based on the output above:
 

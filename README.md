@@ -9,7 +9,7 @@ files on disk, so it's fast, deterministic, and safe in CI. External
 `http(s)`/`mailto` links are reported but never fetched.
 
 - Zero dependencies. Node ≥ 20.
-- Works as a CLI, a Claude Code plugin (skill + `/mdlink` command), and a
+- Works as a CLI, a Claude Code plugin (skill + `/mdlink:mdlink` command), and a
   GitHub Action step (exits non-zero on a broken link).
 
 ## Use it as a CLI
@@ -17,8 +17,8 @@ files on disk, so it's fast, deterministic, and safe in CI. External
 From your repo root:
 
 ```bash
-npx @velutinous/mdlink            # scan every .md under the current directory
-npx @velutinous/mdlink README.md docs/
+npx -y github:velutinous/mdlink            # scan every .md under the current directory
+npx -y github:velutinous/mdlink README.md docs/
 ```
 
 ```
@@ -62,7 +62,7 @@ Exits `1` when any link is broken.
 - uses: actions/setup-node@v4
   with:
     node-version: 22
-- run: npx @velutinous/mdlink --readme
+- run: npx -y github:velutinous/mdlink --readme
 ```
 
 The step fails the build on a broken link (or a missing required README
@@ -71,14 +71,22 @@ section with `--readme`).
 ## Use it in Claude Code
 
 ```
-/plugin marketplace add velutinous/mdlink
+/plugin marketplace add velutinous/claude-plugins
 /plugin install mdlink@velutinous
 ```
 
-Then run `/mdlink` in any project, or let the `mdlink` skill kick in when you
-write or review docs.
+The first line adds [one marketplace](https://github.com/velutinous/claude-plugins) that holds all of my Claude Code plugins; you only need it once.
+
+Then run `/mdlink:mdlink` in any project (typing `/mdlink` finds it in the menu),
+or let the `mdlink` skill kick in when you write or review docs.
 
 ## As a library
+
+The package is not on npm; install it from GitHub:
+
+```bash
+npm install github:velutinous/mdlink
+```
 
 ```js
 import { parseMarkdown, checkLinks, slugify } from "@velutinous/mdlink";

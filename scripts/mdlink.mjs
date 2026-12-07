@@ -18,6 +18,17 @@ import { parseMarkdown } from "../lib/parse.js";
 import { checkLinks } from "../lib/check.js";
 import { checkReadme } from "../lib/readme.js";
 
+// --exit-zero: print the same report but always exit 0. The slash command
+// passes it, because Claude Code throws away the output of a command that
+// exits non-zero, and a report of problems is exactly what Claude should see.
+const EXIT_ZERO = process.argv.includes("--exit-zero");
+if (EXIT_ZERO) {
+  process.argv = process.argv.filter((arg) => arg !== "--exit-zero");
+  // Keep the whole report, error messages included, on stdout.
+  process.stderr.write = process.stdout.write.bind(process.stdout);
+}
+const exit = (code) => process.exit(EXIT_ZERO ? 0 : code);
+
 const SKIP_DIRS = new Set([
   "node_modules", ".git", "dist", "build", "out", "vendor",
   ".next", ".cache", "coverage", ".svn",
@@ -84,6 +95,7 @@ Options:
   --readme     also check README completeness (title/install/usage/license)
   --external   list http(s)/mailto links as "skipped" (not checked offline)
   --json       machine-readable output
+  --exit-zero  report broken links but always exit 0
   -h, --help   show this help
 
 With no paths, scans every .md under the current directory.
@@ -192,4 +204,4 @@ function truncate(s, n = 50) {
   return s.length > n ? s.slice(0, n - 1) + "…" : s;
 }
 
-process.exit(main());
+exit(main());
